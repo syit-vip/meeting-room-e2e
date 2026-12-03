@@ -5,9 +5,10 @@
   "type": "module",
   "description": "Deployment and end-to-end tests for the meeting room demo",
   "scripts": {
-    "check": "node --check playwright.config.js && node --check tests/booking.spec.js",
+    "check": "node --check playwright.config.js && node --check tests/booking.spec.js && node --check scripts/local-stack.mjs",
     "stack:up": "docker compose up --build -d --wait",
     "stack:down": "docker compose down --remove-orphans",
+    "stack:local": "node scripts/local-stack.mjs",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed"
   },
